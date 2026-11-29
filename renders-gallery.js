@@ -2,7 +2,6 @@
     const cards = [...document.querySelectorAll(".render-item")];
     const lightbox = document.querySelector("#render-lightbox");
     const lightboxImage = document.querySelector("#lightbox-image");
-    const counter = document.querySelector("#lightbox-counter");
     const title = document.querySelector("#lightbox-title");
     const closeButton = document.querySelector("#lightbox-close");
     const prevButton = document.querySelector("#lightbox-prev");
@@ -30,10 +29,6 @@
         lightboxImage.src = work.url;
         lightboxImage.alt = work.name;
         title.textContent = work.name;
-        counter.textContent =
-            String(activeIndex + 1).padStart(2, "0") + " / " +
-            String(works.length).padStart(2, "0");
-
         lightbox.classList.add("is-open");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("lightbox-open");
