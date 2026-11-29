@@ -14,9 +14,36 @@ layout: null
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="renders-gallery.css?v=4">
+
+    <style>
+        .inktober-frame {
+            border: 1px solid rgba(255,255,255,.55);
+            padding: clamp(18px, 3vw, 36px);
+            margin-top: 18px;
+        }
+        .inktober-frame .section-heading {
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,.3);
+        }
+        .inktober-note {
+            margin: 16px 0 0;
+            color: rgba(255,255,255,.72);
+            font: 12px/1.6 "IBM Plex Mono", monospace;
+        }
+        .inktober-frame .renders-field {
+            padding-top: clamp(28px, 4vw, 52px);
+        }
+        .inktober-frame .render-status {
+            padding-bottom: 12px;
+        }
+        @media (max-width: 700px) {
+            .inktober-frame { padding: 16px; }
+        }
+    </style>
+
 </head>
 <body>
-    {% assign inktober_works = site.static_files | where_exp: "file", "file.path contains 'assets/experiments/inktober 2026/'" | where_exp: "file", "file.extname == '.png'" | sort: "path" %}
+    {% assign inktober_works = site.static_files | where_exp: "file", "file.path contains 'assets/experiments/inktober 2026/'" | where_exp: "file", "file.extname == '.png'" | sort: "path" | reverse %}
     <div class="page">
         <header class="site-header">
             <a class="logo" href="index.html">meme_lemon</a>
@@ -26,6 +53,36 @@ layout: null
             <section class="intro intro--category">
                 <h1 class="page-title page-title--long">EXPERIMENTS</h1>
                 <p class="intro-description">Moving image and mixed-media works.</p>
+            </section>
+
+            <section class="collection inktober-collection">
+                <div class="inktober-frame">
+                    <div class="section-heading">
+                        <h2>INKTOBER 2026</h2>
+                    </div>
+                    <p class="inktober-note">A selection of drawings made for Inktober 2026.</p>
+                    <div id="renders-field" class="renders-field" aria-label="Selected Inktober 2026 works">
+                        {% for artwork in inktober_works %}
+                        {% assign artwork_name = artwork.path | split: '/' | last | remove: '.png' | replace: '-', ' ' | replace: '_', ' ' %}
+                        <button class="render-item" type="button"
+                            data-image="{{ artwork.path | relative_url | escape }}"
+                            data-title="{{ artwork_name | escape }}"
+                            aria-label="Open {{ artwork_name | escape }}">
+                            <img src="{{ artwork.path | relative_url | escape }}"
+                                alt="{{ artwork_name | escape }}"
+                                loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
+                                decoding="async">
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <p id="render-status" class="render-status" aria-live="polite">
+                        {% if inktober_works.size == 0 %}
+                        NO WORKS IN THIS COLLECTION YET.
+                        {% else %}
+                        {{ inktober_works.size }} WORKS
+                        {% endif %}
+                    </p>
+                </div>
             </section>
 
             <section class="collection">
@@ -48,33 +105,6 @@ layout: null
                         </iframe>
                     </div>
                 </article>
-            </section>
-
-            <section class="collection inktober-collection">
-                <div class="section-heading">
-                    <h2>INKTOBER 2026</h2>
-                </div>
-                <div id="renders-field" class="renders-field" aria-label="Selected Inktober 2026 works">
-                    {% for artwork in inktober_works %}
-                    {% assign artwork_name = artwork.path | split: '/' | last | remove: '.png' | replace: '-', ' ' | replace: '_', ' ' %}
-                    <button class="render-item" type="button"
-                        data-image="{{ artwork.path | relative_url | escape }}"
-                        data-title="{{ artwork_name | escape }}"
-                        aria-label="Open {{ artwork_name | escape }}">
-                        <img src="{{ artwork.path | relative_url | escape }}"
-                            alt="{{ artwork_name | escape }}"
-                            loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
-                            decoding="async">
-                    </button>
-                    {% endfor %}
-                </div>
-                <p id="render-status" class="render-status" aria-live="polite">
-                    {% if inktober_works.size == 0 %}
-                    NO WORKS IN THIS COLLECTION YET.
-                    {% else %}
-                    {{ inktober_works.size }} WORKS
-                    {% endif %}
-                </p>
             </section>
         </main>
         <footer class="site-footer">
