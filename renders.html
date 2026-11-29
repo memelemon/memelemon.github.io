@@ -14,7 +14,7 @@ layout: null
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="portfolio.css">
-    <link rel="stylesheet" href="renders-gallery.css?v=4">
+    <link rel="stylesheet" href="renders-gallery.css?v=5">
 </head>
 <body>
     {% assign artworks = site.static_files | where_exp: "file", "file.path contains 'assets/renders/artworks/'" | where_exp: "file", "file.extname == '.webp'" | sort: "path" %}
@@ -72,19 +72,15 @@ layout: null
         <div class="lightbox-top">
             <span id="lightbox-title">ARTWORK</span>
             <div class="lightbox-controls">
-                <button id="lightbox-prev" class="lightbox-button" type="button" aria-label="Previous artwork">PREV</button>
-                <button id="lightbox-next" class="lightbox-button" type="button" aria-label="Next artwork">NEXT</button>
+                <button id="lightbox-prev" class="lightbox-button" type="button" aria-label="Previous artwork">&lt;</button>
+                <button id="lightbox-next" class="lightbox-button" type="button" aria-label="Next artwork">&gt;</button>
                 <button id="lightbox-close" class="lightbox-button" type="button" aria-label="Close viewer">×</button>
             </div>
         </div>
         <div class="lightbox-stage">
             <img id="lightbox-image" class="lightbox-image" src="" alt="">
         </div>
-        <div class="lightbox-bottom">
-            <span id="lightbox-counter">01 / 01</span>
-            <span class="lightbox-hint">ESC TO CLOSE · USE ARROW KEYS TO NAVIGATE</span>
-        </div>
     </div>
-    <script src="renders-gallery.js?v=2"></script>
+    <script src="renders-gallery.js?v=3"></script>
 </body>
 </html>
