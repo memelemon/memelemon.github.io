@@ -63,7 +63,7 @@
     inset: 0;
     z-index: 1000;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     gap: 18px;
     padding: clamp(16px, 3vw, 36px);
     background: rgba(8, 14, 32, .96);
@@ -72,26 +72,26 @@
     transition: opacity .28s ease, visibility .28s ease;
 }
 .render-lightbox.is-open { opacity: 1; visibility: visible; }
-.lightbox-top, .lightbox-bottom {
+.lightbox-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 18px;
     color: rgba(255,255,255,.68);
-    font: 12px "IBM Plex Mono", monospace;
+    font: 20px "Inter", sans-serif;
     letter-spacing: -.02em;
 }
 .lightbox-controls { display: flex; align-items: center; gap: 10px; }
 .lightbox-button {
     display: grid;
     place-items: center;
-    width: 42px;
+    width: 38px;
     height: 42px;
-    border: 1px solid rgba(255,255,255,.28);
-    border-radius: 50%;
+    border: 0;
+    border-radius: 0;
     background: transparent;
     color: white;
-    font: 22px "Inter", sans-serif;
+    font: 30px "Inter", sans-serif;
     cursor: pointer;
     transition: background .2s ease, border-color .2s ease;
 }
@@ -114,7 +114,6 @@
     transition: opacity .25s ease, transform .35s cubic-bezier(.2,.75,.25,1);
 }
 .lightbox-image.is-visible { opacity: 1; transform: scale(1); }
-.lightbox-hint { color: rgba(255,255,255,.45); }
 body.lightbox-open { overflow: hidden; }
 @media (max-width: 700px) {
     .renders-field { columns: 2 145px; column-gap: 15px; padding-top: 32px; }
@@ -126,7 +125,6 @@ body.lightbox-open { overflow: hidden; }
         max-height: calc(100vh - 140px);
         max-height: calc(100dvh - 140px);
     }
-    .lightbox-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .render-item { animation: none; }
