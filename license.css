@@ -54,17 +54,19 @@ header {
 .logo {
     font-family: "IBM Plex Mono", monospace;
     font-size: 19px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -1px;
 }
 
 .logo.brand-font--street {
     font-family: "Street Antique", sans-serif;
+    font-weight: 400;
     letter-spacing: 0;
 }
 
 .logo.brand-font--sisyphean {
     font-family: "Sisyphean Breaktime", sans-serif;
+    font-weight: 400;
     letter-spacing: 0;
 }
 
