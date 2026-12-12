@@ -3,6 +3,7 @@
     src: url("StreetAntique-Regular.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
+    font-display: swap;
 }
 
 * {
@@ -46,6 +47,18 @@ a {
     font-family: "IBM Plex Mono", monospace;
     font-size: 20px;
     color: white;
+}
+
+.logo.brand-font--street,
+.corner-logo.brand-font--street {
+    font-family: "Street Antique", sans-serif;
+    letter-spacing: 0;
+}
+
+.logo.brand-font--sisyphean,
+.corner-logo.brand-font--sisyphean {
+    font-family: "Sisyphean Breaktime", sans-serif;
+    letter-spacing: 0;
 }
 
 .back-link,
