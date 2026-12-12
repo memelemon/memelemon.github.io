@@ -5,6 +5,14 @@
     font-weight: 400;
     font-style: normal;
 }
+@font-face {
+    font-family: "Sisyphean Breaktime";
+    src: url("/SisypheanBreaktime-Regular.ttf") format("truetype");
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -48,6 +56,16 @@ header {
     font-size: 19px;
     font-weight: 500;
     letter-spacing: -1px;
+}
+
+.logo.brand-font--street {
+    font-family: "Street Antique", sans-serif;
+    letter-spacing: 0;
+}
+
+.logo.brand-font--sisyphean {
+    font-family: "Sisyphean Breaktime", sans-serif;
+    letter-spacing: 0;
 }
 
 .back {
