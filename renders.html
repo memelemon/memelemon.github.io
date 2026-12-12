@@ -22,7 +22,7 @@ layout: null
     {% assign artworks = site.static_files | where_exp: "file", "file.path contains 'assets/renders/artworks/'" | where_exp: "file", "file.extname == '.webp'" | sort: "path" %}
     <div class="page">
         <header class="site-header">
-            <a class="logo" href="index.html">meme_lemon</a>
+            <a class="logo brand-logo" href="index.html">meme_lemon</a>
             <a class="back-link" href="portfolio.html">PORTFOLIO</a>
         </header>
 
@@ -84,5 +84,6 @@ layout: null
         </div>
     </div>
     <script src="renders-gallery.js?v=3"></script>
+    <script src="brand-font.js?v=1"></script>
 </body>
 </html>
