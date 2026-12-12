@@ -46,18 +46,21 @@ a {
 .logo {
     font-family: "IBM Plex Mono", monospace;
     font-size: 20px;
+    font-weight: 400;
     color: white;
 }
 
 .logo.brand-font--street,
 .corner-logo.brand-font--street {
     font-family: "Street Antique", sans-serif;
+    font-weight: 400;
     letter-spacing: 0;
 }
 
 .logo.brand-font--sisyphean,
 .corner-logo.brand-font--sisyphean {
     font-family: "Sisyphean Breaktime", sans-serif;
+    font-weight: 400;
     letter-spacing: 0;
 }
 
