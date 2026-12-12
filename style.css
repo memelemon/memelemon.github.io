@@ -1,3 +1,19 @@
+@font-face {
+    font-family: "Street Antique";
+    src: url("StreetAntique-Regular.ttf") format("truetype");
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Sisyphean Breaktime";
+    src: url("SisypheanBreaktime-Regular.ttf") format("truetype");
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -250,4 +266,33 @@ h2 {
 .social-links a:hover {
     transform: translateX(20px);
     opacity: .7;
+}
+
+
+/* Random typeface signature on the socials page */
+.corner-logo {
+    position: absolute;
+    top: 5vh;
+    right: 6vw;
+    color: white;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(17px, 1.5vw, 22px);
+    text-decoration: none;
+    z-index: 2;
+}
+
+.corner-logo.brand-font--street {
+    font-family: "Street Antique", sans-serif;
+}
+
+.corner-logo.brand-font--sisyphean {
+    font-family: "Sisyphean Breaktime", sans-serif;
+}
+
+@media (max-width: 900px) {
+    .corner-logo {
+        top: 5vw;
+        right: 6vw;
+        font-size: 17px;
+    }
 }
