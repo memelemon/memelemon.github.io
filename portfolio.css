@@ -676,3 +676,73 @@ a {
         font-size: 14px;
     }
 }
+
+
+/* Featured browser-based artwork */
+.forest-feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: clamp(280px, 38vw, 510px);
+    margin-top: 34px;
+    padding: clamp(24px, 4vw, 54px);
+    border: 1px solid rgba(255,255,255,.8);
+    color: white;
+    transition: background .25s ease, color .25s ease;
+}
+
+.forest-feature:hover {
+    background: rgba(255,255,255,.08);
+}
+
+.forest-feature-main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 6vw, 76px);
+}
+
+.forest-feature-kicker,
+.forest-feature-link {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .02em;
+    color: #D0D0D0;
+}
+
+.forest-feature-title {
+    max-width: 1050px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(42px, 9.2vw, 132px);
+    font-weight: 400;
+    line-height: .9;
+    letter-spacing: -.085em;
+}
+
+.forest-feature-link {
+    align-self: flex-end;
+    color: white;
+    transition: opacity .2s ease;
+}
+
+.forest-feature:hover .forest-feature-link {
+    opacity: .65;
+}
+
+@media (max-width: 600px) {
+    .forest-feature {
+        min-height: 300px;
+        margin-top: 24px;
+        padding: 20px;
+    }
+
+    .forest-feature-title {
+        font-size: clamp(38px, 10.5vw, 64px);
+        overflow-wrap: anywhere;
+    }
+
+    .forest-feature-kicker,
+    .forest-feature-link {
+        font-size: 10px;
+    }
+}
