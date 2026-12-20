@@ -782,3 +782,162 @@ a {
         font-size: 10px;
     }
 }
+
+
+/* Unified design page */
+.design-page .design-collection {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(76px, 11vw, 150px);
+}
+.design-page .design-work {
+    padding: 0;
+}
+.design-page .work-meta {
+    margin-bottom: 28px;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+}
+.design-page .specimen {
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+}
+.design-page .specimen-title {
+    padding: 0;
+    font-size: clamp(76px, 16vw, 220px);
+    line-height: .84;
+}
+.design-page .design-images {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    margin-top: clamp(36px, 6vw, 76px);
+}
+.design-page .design-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    box-shadow: 0 8px 24px rgba(12, 27, 69, .10);
+}
+.design-page .sisyphean-title {
+    font-size: clamp(58px, 10.5vw, 156px);
+}
+.design-page .sisyphean-gallery {
+    width: 100%;
+    max-width: none;
+    gap: 22px;
+    margin: 0;
+}
+.design-page .design-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 34px;
+    margin: 24px 0 0;
+    padding: 0;
+}
+.design-page .design-button {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font: 400 16px/1.4 "Inter", sans-serif;
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+.design-page .design-button:hover {
+    opacity: .65;
+}
+.design-page .site-footer {
+    border: 0;
+}
+.license-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: clamp(24px, 6vw, 80px);
+    background: #315FC2;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+.license-popup.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+.license-popup-inner {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+.license-back {
+    display: block;
+    margin: 0 0 clamp(54px, 9vw, 110px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font: 300 38px/1 "Inter", sans-serif;
+    cursor: pointer;
+}
+.license-back:hover {
+    opacity: .65;
+}
+.license-text h2 {
+    margin: 0 0 48px;
+    color: white;
+    font: 400 clamp(30px, 5vw, 54px)/1.05 "Inter", sans-serif;
+}
+.license-text h3 {
+    margin: 34px 0 14px;
+    color: rgba(255,255,255,.7);
+    font: 400 13px/1.4 "IBM Plex Mono", monospace;
+}
+.license-text p {
+    max-width: 680px;
+    margin: 0 0 16px;
+    color: white;
+    font: 300 clamp(16px, 2vw, 19px)/1.65 "Inter", sans-serif;
+}
+body.license-open {
+    overflow: hidden;
+}
+@media (max-width: 700px) {
+    .design-page .design-collection {
+        gap: 76px;
+    }
+    .design-page .work-meta {
+        font-size: 12px;
+    }
+    .design-page .specimen-title {
+        font-size: 16vw;
+    }
+    .design-page .sisyphean-title {
+        font-size: clamp(48px, 12vw, 84px);
+    }
+    .design-page .design-images {
+        gap: 14px;
+        margin-top: 32px;
+    }
+    .design-page .design-actions {
+        gap: 26px;
+        margin-top: 20px;
+    }
+    .design-page .design-button {
+        font-size: 15px;
+    }
+    .license-popup {
+        padding: 24px 7vw 48px;
+    }
+    .license-back {
+        margin-bottom: 60px;
+    }
+}
