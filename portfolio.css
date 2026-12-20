@@ -708,7 +708,6 @@ a {
     min-height: clamp(280px, 38vw, 510px);
     margin-top: 34px;
     padding: clamp(24px, 4vw, 54px);
-    border: 1px solid rgba(255,255,255,.8);
     color: white;
     transition: background .25s ease, color .25s ease;
 }
