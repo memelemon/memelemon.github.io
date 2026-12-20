@@ -21,7 +21,8 @@ layout: null
         .inktober-frame {
             padding: clamp(18px, 3vw, 36px);
             margin-top: 18px;
-            border: 1px solid #172653;
+            border: 0;
+            background: rgba(20, 48, 112, .16);
         }
         .inktober-frame .section-heading {
             padding-bottom: 16px;
@@ -41,9 +42,10 @@ layout: null
             border: 1px solid #172653;
             padding: clamp(18px, 3vw, 36px);
         }
-        .forest-feature {
-            border: 1px solid #172653;
-        }
+        .forest-feature { background: rgba(20, 48, 112, .16); }
+        .forest-feature:hover { background: rgba(20, 48, 112, .23); }
+        .experiment-entry { background: rgba(20, 48, 112, .16); }
+        .inktober-frame .render-item img { border: 0; }
         .inktober-frame .render-item img {
             border: 1px solid #172653;
         }
