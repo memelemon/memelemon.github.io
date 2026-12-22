@@ -38,6 +38,25 @@ layout: null
                     <h2>ARTWORKS</h2>
                 </div>
 
+                <div class="artwork-filters" aria-label="Filter artworks">
+                    <label class="artwork-search-wrap">
+                        <span class="visually-hidden">Search artworks</span>
+                        <input id="artwork-search" class="artwork-search" type="search" placeholder="Search artworks" autocomplete="off">
+                    </label>
+                    <label>
+                        <span class="visually-hidden">Year</span>
+                        <select id="artwork-year" class="artwork-select">
+                            <option value="">All years</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span class="visually-hidden">Month</span>
+                        <select id="artwork-month" class="artwork-select" disabled>
+                            <option value="">All months</option>
+                        </select>
+                    </label>
+                </div>
+
                 <div id="renders-field" class="artworks-field" aria-label="Artwork collection">
                     {% for artwork in artworks %}
                     {% assign artwork_name = artwork.path | split: '/' | last | remove: '.webp' | replace: '-', ' ' | replace: '_', ' ' %}
