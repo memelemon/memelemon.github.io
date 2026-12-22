@@ -199,3 +199,5 @@ body.lightbox-open { overflow: hidden; }
         font-size: 14px;
     }
 }
+
+.artwork-item[hidden] { display: none !important; }
