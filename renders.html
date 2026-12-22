@@ -1,89 +1,12 @@
----
-layout: null
----
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#315FC2">
-    <meta name="color-scheme" content="light">
-    <meta name="description" content="Selected 3D renders and digital imagery by meme_lemon.">
-    <meta name="author" content="meme_lemon">
-    <title>Renders — meme_lemon</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="portfolio.css?v=brandfix2">
-    <link rel="stylesheet" href="renders-gallery.css?v=5">
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=artworks.html">
+  <link rel="canonical" href="https://memelemon.space/artworks.html">
+  <title>Artworks — meme_lemon</title>
 </head>
 <body>
-    {% assign artworks = site.static_files | where_exp: "file", "file.path contains 'assets/renders/artworks/'" | where_exp: "file", "file.extname == '.webp'" | sort: "path" %}
-    <div class="page">
-        <header class="site-header">
-            <a class="logo brand-logo" href="index.html">meme_lemon</a>
-            <a class="back-link" href="portfolio.html">PORTFOLIO</a>
-        </header>
-
-        <main>
-            <section class="intro intro--category">
-                
-                <h1 class="page-title">RENDERS</h1>
-                <p class="intro-description">Places that exist somewhere else.</p>
-            </section>
-
-            <section class="collection">
-                <div class="section-heading">
-                    <h2>ARTWORKS</h2>
-                </div>
-
-                <div id="renders-field" class="renders-field" aria-label="Artwork collection">
-                    {% for artwork in artworks %}
-                    {% assign artwork_name = artwork.path | split: '/' | last | remove: '.webp' | replace: '-', ' ' | replace: '_', ' ' %}
-                    <button class="render-item" type="button"
-                        data-image="{{ artwork.path | relative_url | escape }}"
-                        data-title="{{ artwork_name | escape }}"
-                        aria-label="Open artwork {{ forloop.index }}">
-                        <img src="{{ artwork.path | relative_url | escape }}"
-                            alt="{{ artwork_name | escape }}"
-                            loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}"
-                            decoding="async">
-                    </button>
-                    {% endfor %}
-                </div>
-
-                <p id="render-status" class="render-status" aria-live="polite">
-                    {% if artworks.size == 0 %}
-                    NO WORKS IN THIS COLLECTION YET.
-                    {% else %}
-                    {{ artworks.size }} WORKS
-                    {% endif %}
-                </p>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <span>meme_lemon © 2026</span>
-            <a href="socials.html">SOCIALS</a>
-            <a href="portfolio.html">PORTFOLIO</a>
-        </footer>
-    </div>
-
-    <div id="render-lightbox" class="render-lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" aria-hidden="true">
-        <div class="lightbox-top">
-            <span id="lightbox-title">ARTWORK</span>
-            <div class="lightbox-controls">
-                <button id="lightbox-prev" class="lightbox-button" type="button" aria-label="Previous artwork">&lt;</button>
-                <button id="lightbox-next" class="lightbox-button" type="button" aria-label="Next artwork">&gt;</button>
-                <button id="lightbox-close" class="lightbox-button" type="button" aria-label="Close viewer">×</button>
-            </div>
-        </div>
-        <div class="lightbox-stage">
-            <img id="lightbox-image" class="lightbox-image" src="" alt="">
-        </div>
-    </div>
-    <script src="renders-gallery.js?v=3"></script>
-    <script src="brand-font.js?v=2"></script>
+  <a href="artworks.html">ARTWORKS</a>
 </body>
 </html>
