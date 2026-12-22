@@ -17,7 +17,7 @@
     ];
 
     function readDate(filename) {
-        const match = filename.match(/(?:^|[^0-9])(\\d{4})[-_](\\d{2})(?:[-_](\\d{2}))?(?=[^0-9]|$)/);
+        const match = filename.match(/(?:^|[^0-9])(\d{4})[-_](\d{2})(?:[-_](\d{2}))?(?=[^0-9]|$)/);
         if (!match) return { year: "", month: "", day: "" };
         const month = Number(match[2]);
         if (month < 1 || month > 12) return { year: "", month: "", day: "" };
@@ -27,10 +27,11 @@
     const works = cards.map(card => {
         const filename = decodeURIComponent((card.dataset.image || "").split("/").pop() || "");
         const date = readDate(filename);
-        const cleanName = (card.dataset.title || "")
-            .replace(/(?:^|\\s)\\d{4}[-_]\\d{2}(?:[-_]\\d{2})?(?=\\s|$)/g, " ")
+        const cleanName = filename
+            .replace(/\.[^.]+$/, "")
+            .replace(/(?:^|[^0-9])\d{4}[-_]\d{2}(?:[-_]\d{2})?(?=[^0-9]|$)/, " ")
             .replace(/[ _-]+/g, " ")
-            .trim();
+            .trim() || (card.dataset.title || "").trim();
         card.dataset.title = cleanName || card.dataset.title || "Artwork";
         card.dataset.year = date.year;
         card.dataset.month = date.month;
